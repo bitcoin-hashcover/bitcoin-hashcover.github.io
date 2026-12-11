@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Hashcover</title>
+
+        <!-- Open Graph / Facebook -->
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://hashcover.org">
+        <meta property="og:title" content="Hashcover: TODO subtitle">
+        <meta property="og:description" content="TODO one or two sentence description.">
+        <meta property="og:site_name" content="Hashcover">
+
+        <!-- Twitter -->
+        <meta name="twitter:card" content="summary">
+        <meta name="twitter:url" content="https://hashcover.org">
+        <meta name="twitter:title" content="Hashcover: TODO subtitle">
+        <meta name="twitter:description" content="TODO one or two sentence description.">
+
+        <!-- Standard Meta Tags -->
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="color-scheme" content="light dark">
+        <meta name="description" content="TODO one or two sentence description.">
+        <meta name="keywords" content="Bitcoin, hash-based signatures, TODO">
+        <meta name="author" content="TODO">
+    </head>
+
+    <body>
+        <!-- orn:top -->
+
+        <p>
+        <div class="date">Dec 10 2026</div>
+        <b>To the technical bitcoin community,</b>
+        </p>
+
+        <p>
+        TODO opening paragraph. Inline code looks like <span class="code">OP_EXAMPLE</span>, and links look like <a href="https://github.com/bitcoin-hashcover">this one</a>.
+        </p>
+
+        <p>
+        TODO second paragraph. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+        </p>
+
+        <p>
+        TODO third paragraph. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+        </p>
+
+        <p>
+        TODO closing paragraph. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis.
+        </p>
+
+        <!-- orn:rule -->
+
+        <div class="sigs">
+            <p>
+            <i>Signed,</i>
+            </p>
+
+            <input type="text" id="signatorySearch" placeholder="Search signatories...">
+
+            <ul class="signatories" id="signatoriesList">
+
+                <li>First Signatory (<a href="https://github.com/example">@example</a>)</li>
+                <li><a href="https://example.com">Second Signatory</a> (for <a href="https://example.com">Example Org</a>)</li>
+                <li>Third Signatory (<a href="https://github.com/example">@example</a>)</li>
+                <li>Fourth Signatory (<a href="https://github.com/example">@example</a>)</li>
+
+            </ul>
+
+        </div>
+
+        <div class="sign">
+            If you endorse the message above and believe you can make an informed signature,
+            <a href="https://github.com/bitcoin-hashcover/bitcoin-hashcover.github.io/issues/1">sign here</a>.
+        </div>
+
+        <!-- orn:foot -->
+
+<style>
+:root {
+    --bg: #fff;
+    --fg: #000;
+    --dim: #767676;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #000;
+        --fg: #fff;
+        --dim: #8a8a8a;
+    }
+}
+
+body {
+    font-family: "Gill Sans","Gill Sans MT",Helvetica,Arial,Verdana,sans-serif;
+    font-size: 100%;
+    line-height: 150%;
+    margin: 3em;
+    background-color: var(--bg);
+    color: var(--fg);
+    width: 600px;
+    padding-top: 40px;
+}
+
+span.code {
+    font-family: monospace;
+}
+
+div.date {
+    color: var(--dim);
+    font-family: monospace;
+    margin-bottom: 0.8em;
+    padding-right: 5%;
+    text-align: right;
+}
+
+a {
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    color: var(--fg);
+}
+
+a:hover {
+    background-color: var(--fg);
+    color: var(--bg);
+    text-decoration: none;
+}
+
+#signatorySearch {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 20px;
+    font-family: inherit;
+    font-size: 100%;
+    border: 1px solid var(--fg);
+    border-radius: 0;
+    background-color: var(--bg);
+    color: var(--fg);
+}
+
+#signatorySearch::placeholder {
+    color: var(--dim);
+}
+
+ul.signatories {
+    list-style: none;
+    padding-left: 20px;
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 600px) {
+    body {
+        margin: 0.5em;
+        padding: 1em;
+        margin-top: 3em;
+        margin-bottom: 3em;
+        padding-top: 10px;
+        width: 88%;
+    }
+
+    ul.signatories {
+        grid-template-columns: 1fr;
+        padding-left: 10px;
+    }
+}
+
+div.sigs {
+    margin-top: 40px;
+}
+
+div.sign {
+    margin-top: 100px;
+    font-style: italic;
+    color: var(--dim);
+    padding-right: 20%;
+}
+
+div.sign a {
+    color: var(--dim);
+}
+
+p {
+    margin-top: 1.5em;
+}
+
+/* orn:css */
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('signatorySearch');
+    const signatoriesList = document.getElementById('signatoriesList');
+    const signatories = Array.from(signatoriesList.getElementsByTagName('li'));
+
+    searchInput.addEventListener('input', function(e) {
+        const searchTerm = e.target.value.toLowerCase();
+
+        signatories.forEach(signatory => {
+            const text = signatory.textContent.toLowerCase();
+            const shouldShow = text.includes(searchTerm);
+            signatory.style.display = shouldShow ? '' : 'none';
+        });
+    });
+});
+</script>
+
+    </body>
+</html>
