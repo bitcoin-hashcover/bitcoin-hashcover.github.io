@@ -137,5 +137,6 @@ infrastructure.  Get in touch.
 - [@elsirion](https://github.com/elsirion)
 - [avg_gary](https://github.com/EthnTuttle)
 - [@giacomozucco](https://github.com/giacomozucco) (for [Bitcoin
-  Roots](https://github.com/LuganoPlanB/bitcoin-roots/releases))
+  Roots](https://github.com/LuganoPlanB/bitcoin-roots/releases) and the
+  [LNP/BP Association](https://github.com/LNP-BP))
 :::
