@@ -33,6 +33,6 @@ Settings -> Pages, Source must be set to "GitHub Actions".
 
 ## Fonts
 
-The page is set in Roboto Mono (medium, with bold for headings; Latin subset),
+Body text is Roboto (medium, with bold for headings; Latin subset),
 served from `static/fonts/` under the SIL Open Font License. The `@font-face`
 rules are in `template.html`.

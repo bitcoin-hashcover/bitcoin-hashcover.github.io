@@ -3,7 +3,7 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
-        <link rel="preload" href="fonts/RobotoMono-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="fonts/Roboto-500-latin.woff2" as="font" type="font/woff2" crossorigin>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Hashcover: safeguarding Bitcoin from an ECC break</title>
         <meta name="description" content="Hashcover is a minimal proposal to safeguard Bitcoin from an ECC break: pay-to-merkle-root (P2MR) and SHRINCS hash-based signature verification, nothing more.">
@@ -143,28 +143,28 @@
     }
 }
 
-/* Page font: Roboto Mono medium, bold for headings, served from
+/* Body font: Roboto medium, bold for headings, served from
    static/fonts (Latin subset). */
 @font-face {
-    font-family: "Roboto Mono";
-    src: url("fonts/RobotoMono-500-latin.woff2") format("woff2");
+    font-family: "Roboto";
+    src: url("fonts/Roboto-500-latin.woff2") format("woff2");
     font-weight: 500;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: "Roboto Mono";
-    src: url("fonts/RobotoMono-700-latin.woff2") format("woff2");
+    font-family: "Roboto";
+    src: url("fonts/Roboto-700-latin.woff2") format("woff2");
     font-weight: 700;
     font-style: normal;
     font-display: swap;
 }
 
 body {
-    font-family: "Roboto Mono",monospace;
+    font-family: "Roboto",Helvetica,Arial,sans-serif;
     font-weight: 500;
-    font-size: 93%;
+    font-size: 100%;
     line-height: 150%;
     margin: 3em;
     background-color: var(--bg);
@@ -174,12 +174,12 @@ body {
 }
 
 span.code {
-    font-family: inherit;
+    font-family: monospace;
 }
 
 div.date {
     color: var(--dim);
-    font-family: inherit;
+    font-family: monospace;
     font-size: 80%;
 }
 
@@ -365,7 +365,7 @@ nav.repos {
     display: flex;
     gap: 16px;
     color: var(--dim);
-    font-family: inherit;
+    font-family: monospace;
     font-size: 80%;
     line-height: 1;
 }
