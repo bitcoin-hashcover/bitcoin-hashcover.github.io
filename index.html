@@ -393,7 +393,11 @@ header.masthead {
     display: flex;
     align-items: center;
     gap: 32px;
-    margin-bottom: 3.5em;
+    padding-bottom: 2em;
+    margin-bottom: 2.5em;
+    /* 1px dotted rule under the block, matching the section heading lines. */
+    background: repeating-linear-gradient(to right, var(--dim) 0 1px, transparent 1px 2px)
+        bottom / 100% 1px no-repeat;
 }
 
 /* Logo: a root over "#" (hash-based) and "~" (curve-based), drawn as inline
