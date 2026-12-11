@@ -328,10 +328,22 @@ section {
 
 section h2 {
     position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
     color: var(--head);
     font-size: 100%;
     line-height: inherit;
     margin: 0;
+}
+
+/* A hairline running from the heading to the right edge of the column. */
+section h2::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--dim);
+    opacity: 0.6;
 }
 
 section h2::before {
