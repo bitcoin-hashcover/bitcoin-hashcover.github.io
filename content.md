@@ -26,7 +26,7 @@ used in an opt-in manner for **additive security**.
 3. P2MR is a useful concept in its own right.
 4. Other cryptographic schemes can be considered over time, and shouldn't be included
    into this "fix" without very clear rationale.
-5. Making use of a hash-based signature schemes should require users to reason about
+5. Making use of a hash-based signature schemes should not require users to reason about
    unfamiliar execution semantics like tripwires.
 
 ## Details
