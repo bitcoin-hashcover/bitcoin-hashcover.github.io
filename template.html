@@ -285,6 +285,11 @@ a:hover {
     text-decoration: none;
 }
 
+/* Top-level numbered lists get a little air between items. */
+section > ol > li + li {
+    margin-top: 0.6em;
+}
+
 div.sigs ul {
     list-style: none;
     padding-left: 20px;
