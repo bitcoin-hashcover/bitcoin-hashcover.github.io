@@ -73,6 +73,10 @@ a motivational tool used to try to get wallet authors to build in SPHINCS
 spend paths, rather than actually be used. Yet it represents a concrete mechanism that
 could be abused to disable secp256k1 wholly for P2MR coins.
 
+The authors believe that the tripwire approaches a controversial "freeze/burn coins"
+style debate that is ultimately separable from new functionality, and best left to
+other venues.
+
 ### P-521 ECC
 
 The inclusion of P-521 ECC seems unnecessary at this time, and can be done separately if needed.
@@ -80,6 +84,29 @@ It may also not be the right ECC primitive to "upgrade" to. Thought should be
 put into [potentially generalizing](https://x.com/GrapheneOS/status/2130889592043929944)
 the Koblitz curve that we have now to a larger field size.
 
+
+### Why not just stay on existing output types?
+
+One response from advocates from the original proposal is "if you don't like the new
+proposal, why not just continue to use existing output types?"
+
+There are real penalties in "staying behind," especially if a given user is concerned
+about the potential for weakened ECC, but doesn't agree with the original proposal's
+philosophy.
+
+Staying on segwit v0 means staying on ECDSA, and losing all Taproot's benefits for
+Arks, security vaults, inheritance, and so on. ECDSA also has much weaker security
+proofs than Schnorr.
+
+Staying on taproot while others move to the new output type splits the anonymity set in
+two, worsening privacy for everybody. It almost means being more exposed to
+steady-state ECC weaknesses, since the top-level key is not covered by a hash.
+
+Bitcoin development discussion also has also historically favored only adding new
+script capabilities to the latest output types. It is possible that segwit v0 and v1
+will be considered "legacy" after a proposal like this merges, which would force users
+onto highly constrained usage semantics if they want to benefit from future
+improvements.
 
 ### A simpler path
 
@@ -106,4 +133,5 @@ infrastructure.  Get in touch.
 - [Rijndael](https://github.com/rot13maxi)
 - [@portlandhodl](https://github.com/portlandhodl)
 - [avg_gary](https://github.com/EthnTuttle)
+- [@giacomozucco](https://github.com/giacomozucco)
 :::
