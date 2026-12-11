@@ -131,8 +131,10 @@ infrastructure.  Get in touch.
 ::: sigs
 - [@reardencode](https://github.com/ReardenCode)
 - [@jamesob](https://github.com/jamesob)
+- [@jonatack](https://github.com/jonatack)
 - [Rijndael](https://github.com/rot13maxi)
 - [@portlandhodl](https://github.com/portlandhodl)
 - [avg_gary](https://github.com/EthnTuttle)
-- [@giacomozucco](https://github.com/giacomozucco)
+- [@giacomozucco](https://github.com/giacomozucco) (for [Bitcoin
+  Roots](https://github.com/LuganoPlanB/bitcoin-roots/releases))
 :::
