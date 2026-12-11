@@ -10,7 +10,7 @@ script) lives in `index.html`; there is no build step.
 - Body copy: the `<p>` blocks at the top of `<body>`.
 - Sections: wrap each in `<section id="...">` with an `<h2>` heading; the
   heading gets a small dither square in the left margin automatically.
-  Use `<h3>` inside a section for a subsection (small dimmed uppercase label).
+  Use `<h3>` inside a section for a subsection (same type as a section heading, in grey, no mark).
 - Last updated: the date in `footer.colophon` at the bottom of the page.
 - Signers: one `<li>` per developer in `ul.signatories` (two columns, one on
   narrow screens).
