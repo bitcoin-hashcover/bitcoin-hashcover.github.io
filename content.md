@@ -45,8 +45,9 @@ There will be no other major changes included in the proposal.
 ## Roadmap
 
 - Develop initial implementation and any accompanying BIPs
-    - [`bitcoin-hashcover/bitcoin`](https://github.com/bitcoin-hashcover/bitcoin)
-    - [`rbitcoin`](https://github.com/rbitcoin-org/rbitcoin)
+    - BIPs: [`bitcoin-hashcover/bips`](https://github.com/bitcoin/bips/compare/master...bitcoin-hashcover:bips:p2mr-checkshrincs)
+    - Implementation: [`bitcoin-hashcover/bitcoin`](https://github.com/bitcoin-hashcover/bitcoin/tree/p2mr-checkshrincs),
+      [`rbitcoin`](https://github.com/rbitcoin-org/rbitcoin)
 - Test comprehensively
 - Wait for more information / community consensus
 
