@@ -85,7 +85,14 @@
     <body>
         <div class="topline">
             <div class="mark"></div>
-            <button id="themeToggle" class="theme-toggle" type="button" hidden aria-label="Switch between day and night theme" title="Switch day / night"></button>
+            <div class="topright">
+                <nav class="repos" aria-label="Source repositories">
+                    <a href="https://github.com/bitcoin-hashcover">github</a>
+                    <a href="https://github.com/bitcoin-hashcover/bitcoin">bitcoin</a>
+                    <a href="https://github.com/bitcoin-hashcover/bips">bips</a>
+                </nav>
+                <button id="themeToggle" class="theme-toggle" type="button" hidden aria-label="Switch between day and night theme" title="Switch day / night"></button>
+            </div>
         </div>
 
         <header class="masthead">
@@ -318,12 +325,38 @@ p {
 
 /* Dither mark: three 8px squares stepping solid, 50%, 25%. The mask is an
    inline SVG so the mark takes the theme's foreground colour. */
-/* Top line: the opening mark on the left, the theme toggle on the right. */
+/* Top line: the opening mark on the left; repo links and the theme toggle
+   on the right. */
 div.topline {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 4.9em;
+}
+
+div.topright {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+/* Small links to the GitHub org and its repos, beside the theme toggle. */
+nav.repos {
+    display: flex;
+    gap: 16px;
+    color: var(--dim);
+    font-family: monospace;
+    font-size: 80%;
+    line-height: 1;
+}
+
+nav.repos a {
+    text-decoration: none;
+}
+
+nav.repos a:hover {
+    color: var(--fg);
+    text-decoration: underline dotted;
 }
 
 /* A 10px half-filled square; the padding only enlarges the click target. */
