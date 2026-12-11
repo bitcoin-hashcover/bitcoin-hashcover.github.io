@@ -21,8 +21,7 @@ used in an opt-in manner for **additive security**.
 
 ## Philosophy
 
-1. The most minimal change that solves for a possible secp256k1 failure is the right
-   approach.
+1. The right approach is the most minimal change that solves for a possible secp256k1 failure.
 2. ECC could still be very useful even under weakened security.
 3. P2MR is a useful concept in its own rite.
 4. Other cryptographic schemes can be considered over time, and shouldn't be jammed
@@ -35,7 +34,7 @@ used in an opt-in manner for **additive security**.
 Hashcover is a simple proposal that implements two changes in Bitcoin:
 
 1. Pay-to-merkle-root (`P2MR`): a way to
-   efficiently hide script trees under a hashed value.
+   efficiently hide script trees under a hash.
 2. [SHRINCS](https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md)
    signature verification: a compact hash-based signature
    scheme that is quantum-resistant.
@@ -54,7 +53,7 @@ There will be no other major changes included in the proposal.
 ## What's wrong with the other proposal? {#whats-wrong}
 
 The authors believe that the first proposal to introduce SHRINCS spending
-suffers from a few shortcomings, even after [the restoration of secp256k1]().
+suffers from a few shortcomings, even after [the restoration of secp256k1](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade/3338/6).
 
 ### The tripwire
 
