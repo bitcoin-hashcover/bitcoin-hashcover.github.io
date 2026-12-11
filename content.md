@@ -102,8 +102,8 @@ we'd love your help editing BIPs, testing implementations, and building
 infrastructure.  Get in touch.
 
 ::: sigs
-- [@jamesob](https://github.com/jamesob)
 - [@reardencode](https://github.com/ReardenCode)
+- [@jamesob](https://github.com/jamesob)
 - [Rijndael](https://github.com/rot13maxi)
 - [@portlandhodl](https://github.com/portlandhodl)
 - [avg_gary](https://github.com/EthnTuttle)
