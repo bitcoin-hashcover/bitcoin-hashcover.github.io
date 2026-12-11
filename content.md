@@ -90,9 +90,9 @@ can make use of P2MR.
 
 ## Implementation philosophy {#implementation}
 
-We have forked the Core repository, and will keep the repo consistent with the
-[`bitcoin/bitcoin`](https://github.com/bitcoin/bitcoin) upstream.
-We're interested in a minimal, rebaseable code fork.
+We will prepare an implementation of the proposal based upon the Bitcoin Core
+repository. We're interested in remaining a minimal, rebaseable code diff until -- and
+if -- the proposal is adopted more broadly.
 
 ## Get involved
 
