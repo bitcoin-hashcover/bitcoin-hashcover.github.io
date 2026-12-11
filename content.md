@@ -134,6 +134,7 @@ infrastructure.  Get in touch.
 - [@jonatack](https://github.com/jonatack)
 - [Rijndael](https://github.com/rot13maxi)
 - [@portlandhodl](https://github.com/portlandhodl)
+- [@elsirion](https://github.com/elsirion)
 - [avg_gary](https://github.com/EthnTuttle)
 - [@giacomozucco](https://github.com/giacomozucco) (for [Bitcoin
   Roots](https://github.com/LuganoPlanB/bitcoin-roots/releases))
