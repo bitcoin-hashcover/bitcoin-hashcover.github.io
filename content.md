@@ -3,24 +3,32 @@ subtitle: A proposal to safeguard Bitcoin from an ECC break with minimal risk.
 updated: Dec 10 2026
 ---
 
-An important step for Bitcoin is generalizing its security beyond
-the lifetime of a single crypto system. While the authors are not aware of
-any substantiated evidence for an ECC break, an abundance of
-caution is still reasonable.
+An important step for Bitcoin is generalizing its security beyond the lifetime of a
+single crypto system. While we are not aware of any substantiated evidence for an ECC
+break, caution and planning are still reasonable.
 
-Hashcover is a proposal that seeks to prepare Bitcoin for this possibility in the least
-invasive way, while safeguarding against major hypothetical cryptographic threats.
-
-This is a subset of [an earlier
+**Hashcover** is a proposal that prepares Bitcoin for the possibility of an ECC weakness
+in the least invasive way.  It is a subset of [an earlier
 proposal](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade) by
 other Bitcoin developers.
 
-Our view is that Bitcoin would be better served by a smaller, more narrowly scoped
-proposal that gives users more flexibility to manage a potential migration to new
-crypto systems.
+Our view is that Bitcoin would be better served by a smaller, simpler proposal that
+gives users more flexibility to manage a potential migration to new crypto systems.
 
 A chief goal is to retain the existing security guarantees and
-functionality of Bitcoin.
+functionality of Bitcoin in a new context where hash-based signature schemes can be
+used in an opt-in manner for **additive security**.
+
+## Philosophy
+
+1. The most minimal change that solves for a possible secp256k1 failure is the right
+   approach.
+2. ECC could still be very useful even under weakened security.
+3. P2MR is a useful concept in its own rite.
+4. Other cryptographic schemes can be considered over time, and shouldn't be jammed
+   into this "fix" on a hunch.
+5. Making use of a hash-based signature schemes should not force users to do anything
+   else.
 
 ## Details
 
