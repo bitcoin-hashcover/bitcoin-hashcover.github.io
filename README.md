@@ -24,6 +24,12 @@ script) lives in `index.html`; there is no build step.
   `?theme=dark` to the URL to force one while previewing.
 - Ornament: `div.mark` is the small dither mark that opens the page, and
   `div.mark.end` the mirrored one that closes it.
+- Logo: `svg.logo` in `header.masthead` is the tree mark left of the title (a
+  root over `#` for hash-based and `~` for curve-based signatures). It is inline
+  SVG and takes the theme's foreground colour. Its size is the `width` and
+  `height` on the element; the gap to the title is `gap` on `header.masthead`.
+- Favicon: the `<link rel="icon">` in `<head>` is a simplified cut of the logo as
+  an inline SVG data URI; it switches black or white with the system theme.
 
 ## Preview
 
