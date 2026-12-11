@@ -43,16 +43,13 @@ Hashcover is a simple proposal that implements two changes in Bitcoin:
 
 There will be no other major changes included in the proposal.
 
-The authors see this as the most direct, lowest risk, and least intrusive
-route to adding a new crypto system to Bitcoin's consensus.
-
 ## Roadmap
 
 - Develop initial implementation and any accompanying BIPs
     - [`bitcoin-hashcover/bitcoin`](https://github.com/bitcoin-hashcover/bitcoin)
     - [`rbitcoin`](https://github.com/rbitcoin-org/rbitcoin)
 - Test comprehensively
-- Wait for further need / community consensus
+- Wait for more information / community consensus
 
 ## What's wrong with the other proposal? {#whats-wrong}
 
@@ -72,9 +69,10 @@ The witness size for SHRINCS is very large, making it expensive to use. If the t
 falls, users will be forced into that regime in many cases unnecessarily. Scripting
 ability with hash-based signatures is also limited.
 
-The tripwire's purpose is also unclear; some authors indicate that it is actually just
+The tripwire's purpose is also unclear; authors indicate that it is actually just
 a motivational tool used to try to get wallet authors to build in SPHINCS
-spend paths, rather than actually be used.
+spend paths, rather than actually be used. Yet it represents a concrete mechanism that
+could be abused to disable secp256k1 wholly for P2MR coins.
 
 ### P-521 ECC
 
@@ -83,9 +81,6 @@ It may also not be the right ECC primitive to "upgrade" to. Thought should be
 put into [potentially generalizing](https://x.com/GrapheneOS/status/2130889592043929944)
 the Koblitz curve that we have now to a larger field size.
 
-### Preformatted leaf structure
-
-The preformatted leaf structure is complicated and not clearly motivated.
 
 ### A simpler path
 
