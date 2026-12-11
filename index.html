@@ -78,25 +78,28 @@
             <svg class="logo" viewBox="8.5 6.5 47 49" width="42" height="44" role="img" aria-label="Hashcover logo: a root over a hash sign and a tilde"><path d="M32 15V25M17 34V25H47V34" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/><circle cx="32" cy="11" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.0 39.5L11.9 54.5M22.1 39.5L20.0 54.5M9.5 43.7h15.0M9.5 50.3h15.0M39.5 47.0q3.8 -7.5 7.5 0t7.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div class="titles">
                 <h1>Hashcover</h1>
-                <p class="subtitle">A softfork proposal that minimally safeguards Bitcoin from an ECC break.</p>
+                <p class="subtitle">A proposal to safeguard Bitcoin from an ECC break with minimal risk.</p>
             </div>
         </header>
 
         <p>
-        While a catastrophic ECC break seems unlikely, an important step for Bitcoin is generalizing
+        While a known ECC break is at the moment unsubstantiated, an important step for Bitcoin is generalizing
         its secuity beyond the lifetime of a single crypto system.
         </p>
 
         <p>
         Hashcover is a proposal that seeks to do this in the least invasive way, while safeguarding 
-        against the major known, hypothesized cryptographic threats.
+        against major frontier cryptographic threats.
         </p>
 
         <p> It is a strict subset of <a
             href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade">an
-            earlier proposal</a> by other Bitcoin developers.  It is our view
+            earlier proposal</a> by other Bitcoin developers.
+        </p>
+
+        <p>Our view is
         that Bitcoin would be better served by a smaller, more narrowly scoped
-        proposal that gives users more flexibility in how they migrate their
+        proposal that gives users more flexibility in how they can migrate
         coins to new crypto systems.  </p>
 
         <p>
@@ -110,14 +113,39 @@
             Hashcover is a simple proposal that implements two changes in Bitcoin:
             </p>
 
-            <ol>
-                <li>Pay-to-merkle-root (<code>P2MR</code>): a way to efficiently protect script trees under a hashed value.</li>
-                <li><a href="https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md">SHRINCS</a> signature verification: a compact hash-based signature scheme that is quantum-resistant</li>
-            </ol>
+            <ol> <li>Pay-to-merkle-root (<code>P2MR</code>): a way to
+                    efficiently protect script trees under a hashed value.</li>
+                <li><a
+                        href="https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md">SHRINCS</a>
+                    signature verification: a compact hash-based signature
+                    scheme that is quantum-resistant.</li> </ol>
 
             <p>
             There will be no other major changes included in the proposal.
             </p>
+            <p>
+            The authors see this as the most direct, lowest risk, and least intrusive
+            route to adding a new crypto system to Bitcoin's consensus.
+            </p>
+
+        </section>
+
+        <section id="roadmap">
+            <h2>Roadmap</h2>
+
+            <p>
+            <ul>
+                <li>Develop initial implementation and any accompanying BIPs
+                <ul>
+                    <li><a href="https://github.com/bitcoin-hashcover/bitcoin"><code>bitcoin-hashcover/bitcoin</code></a></li>
+                    <li><a href="https://github.com/rbitcoin-org/rbitcoin"><code>rbitcoin</code></a></li>
+                </li>
+                </ul>
+                <li>Test comprehensively</li>
+                <li>Wait for further need / community consensus</li>
+            </ul>
+            </p>
+            
 
         </section>
 
@@ -135,17 +163,20 @@
             The "tripwire" is a complex, novel design with unclear motivations.
             </p>
 
-            <ul>
-                <li>It disregards continued, significant usefulness of secp256k1,
-                    even after what could be considered a "break."
-                </li>
-                <li>It is itself a possible lever for attackers.
-                </li>
-                <li>Its purpose is unclear; some authors indicate that it is actually just
-                    a motivational tool used to try to get wallet authors to build in SPHINCS
-                    spend paths, rather than actually be used.
-                </li>
-            </ul>
+            <p>Even if secp256k1 suffers a weakness and the tripwire is broken, it doesn't necessarily
+                mean that secp is useless. On the contrary, the likely case is that even large 
+                amounts can still be kept under that scheme safely, as well as existing systems that
+                rely on its use like MuSig2 or layer 2 constructs.
+            </p>
+            <p>
+            The witness size for SHRINCS is very large, making it expensive to use. If the tripwire
+            falls, users will be forced into that regime in many cases unnecessarily. Scripting
+            ability with hash-based signatures is also limited.
+            </p>
+            <p>The tripwire's purpose is also unclear; some authors indicate that it is actually just
+                a motivational tool used to try to get wallet authors to build in SPHINCS
+                spend paths, rather than actually be used.
+            </p>
 
             <h3>P-521 ECC</h3>
 
@@ -406,7 +437,7 @@ div.topline {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 3.9em;
+    margin-bottom: 4.9em;
 }
 
 /* A 10px half-filled square; the padding only enlarges the click target. */
