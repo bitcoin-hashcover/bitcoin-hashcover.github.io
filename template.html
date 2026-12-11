@@ -359,6 +359,15 @@ nav.repos a {
     text-decoration: none;
 }
 
+/* Hover underlines the link instead of inverting it like body links. */
+nav.repos a:hover {
+    background-color: transparent;
+    color: var(--fg);
+    text-decoration: underline;
+    text-decoration-style: dotted;
+    text-underline-offset: 0.35em;
+}
+
 /* A 10px half-filled square; the padding only enlarges the click target. */
 button.theme-toggle {
     padding: 8px;
