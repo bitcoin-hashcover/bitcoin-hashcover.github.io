@@ -6,15 +6,15 @@
         <!-- Open Graph / Facebook -->
         <meta property="og:type" content="website">
         <meta property="og:url" content="https://hashcover.org">
-        <meta property="og:title" content="Hashcover: TODO subtitle">
-        <meta property="og:description" content="TODO one or two sentence description.">
+        <meta property="og:title" content="Hashcover: just put the opcodes in the bag please">
+        <meta property="og:description" content="A softfork proposal that minimally protects bitcoin from an ECC break.">
         <meta property="og:site_name" content="Hashcover">
 
         <!-- Twitter -->
         <meta name="twitter:card" content="summary">
         <meta name="twitter:url" content="https://hashcover.org">
         <meta name="twitter:title" content="Hashcover: TODO subtitle">
-        <meta name="twitter:description" content="TODO one or two sentence description.">
+        <meta name="twitter:description" content="A softfork proposal that minimally protects bitcoin from an ECC break.">
 
         <!-- Standard Meta Tags -->
         <meta charset="UTF-8">
@@ -47,10 +47,11 @@
     <body>
         <div class="mark"></div>
 
-        <p>
-        <div class="date">Dec 10 2026</div>
-        <b>To the technical bitcoin community,</b>
-        </p>
+        <header class="masthead">
+            <div class="date">Last updated: Dec 10 2026</div>
+            <h1>Hashcover</h1>
+            <p class="subtitle">A softfork proposal that minimally safeguards Bitcoin from an ECC break.</p>
+        </header>
 
         <p>
         TODO opening paragraph. Inline code looks like <span class="code">OP_EXAMPLE</span>, and links look like <a href="https://github.com/bitcoin-hashcover">this one</a>.
@@ -69,16 +70,15 @@
         </p>
 
         <div class="sigs">
-            <p>
-            <i>Signed,</i>
-            </p>
 
             <ul class="signatories">
 
-                <li>First Developer (<a href="https://github.com/example">@example</a>)</li>
-                <li>Second Developer (<a href="https://github.com/example">@example</a>)</li>
-                <li>Third Developer (<a href="https://github.com/example">@example</a>)</li>
-                <li>Fourth Developer (<a href="https://github.com/example">@example</a>)</li>
+                <li><a href="https://github.com/jamesob">@jamesob</a></li>
+                <li><a href="https://github.com/ReardenCode">@reardencode</a></li>
+                <li><a href="https://github.com/benthecarman">@benthecarman</a></li>
+                <li><a href="https://github.com/rot13maxi">Rijndael</a></li>
+                <li><a href="https://github.com/portlandhodl">@portlandhodl</a></li>
+                <li><a href="https://github.com/EthnTuttle">avg_gary</a></li>
 
             </ul>
 
@@ -135,6 +135,24 @@ div.date {
     text-align: right;
 }
 
+/* Title block: the subtitle sits tight under the title, and the block is set
+   off from the body copy by extra space. */
+header.masthead {
+    margin-bottom: 3.5em;
+}
+
+header.masthead h1 {
+    font-size: 100%;
+    line-height: inherit;
+    margin: 0;
+}
+
+p.subtitle {
+    margin: 0.15em 0 0;
+    color: var(--dim);
+    font-style: italic;
+}
+
 a {
     text-decoration: underline;
     text-decoration-style: dotted;
@@ -184,6 +202,7 @@ p {
 /* Dither mark: three 8px squares stepping solid, 50%, 25%. The mask is an
    inline SVG so the mark takes the theme's foreground colour. */
 div.mark {
+    margin-bottom: 3em;
     width: 24px;
     height: 8px;
     background-color: var(--fg);
@@ -192,7 +211,10 @@ div.mark {
     -webkit-mask-repeat: no-repeat;
     mask-repeat: no-repeat;
 }
-div.mark.end { margin-top: 48px; transform: scaleX(-1); }
+div.mark.end {
+    margin-top: 6.5em;
+}
+div.mark.end { transform: scaleX(-1); }
 </style>
 
     </body>
