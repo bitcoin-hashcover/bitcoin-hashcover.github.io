@@ -152,7 +152,7 @@
             <p>
             The inclusion of P-521 ECC seems unnecessary at this time, and can be done separately if needed. 
             It may also not be the right ECC primitive to "upgrade" to. Thought should be 
-            put into potentially generalizing the Koblitz curve that we have now to a larger field size.
+            put into <a href="https://x.com/GrapheneOS/status/2130889592043929944">potentially generalizing</a> the Koblitz curve that we have now to a larger field size.
             </p>
 
             <h3>Preformatted leaf structure</h3>
@@ -307,14 +307,15 @@ section h2 + p {
     margin-top: 0.6em;
 }
 
-/* Subsections: an italic heading at body size, no mark. */
+/* Subsections: a small, letterspaced, dimmed uppercase label, no mark. */
 section h3 {
-    color: var(--head);
-    font-size: 100%;
-    font-style: italic;
-    font-weight: normal;
+    color: var(--dim);
+    font-size: 75%;
+    font-weight: bold;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     line-height: inherit;
-    margin: 2em 0 0;
+    margin: 2.6em 0 0;
 }
 
 section h3 + p {
