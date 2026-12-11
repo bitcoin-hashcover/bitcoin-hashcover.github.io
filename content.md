@@ -8,18 +8,16 @@ the lifetime of a single crypto system. While the authors are not aware of
 any substantiated evidence for an ECC break, an abundance of
 caution is still reasonable.
 
-Hashcover is a proposal that seeks to prepare Bitcoin for this
-possibility in the least invasive way, while safeguarding against major
-hypothetical cryptographic threats.
+Hashcover is a proposal that seeks to prepare Bitcoin for this possibility in the least
+invasive way, while safeguarding against major hypothetical cryptographic threats.
 
-This is a subset of
-[an earlier proposal](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade)
-by other Bitcoin developers.
+This is a subset of [an earlier
+proposal](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade) by
+other Bitcoin developers.
 
-Our view is
-that Bitcoin would be better served by a smaller, more narrowly scoped
-proposal that gives users more flexibility to manage a potential migration
-to new crypto systems.
+Our view is that Bitcoin would be better served by a smaller, more narrowly scoped
+proposal that gives users more flexibility to manage a potential migration to new
+crypto systems.
 
 A chief goal is to retain the existing security guarantees and
 functionality of Bitcoin.
@@ -29,10 +27,11 @@ functionality of Bitcoin.
 Hashcover is a simple proposal that implements two changes in Bitcoin:
 
 1. Pay-to-merkle-root (`P2MR`): a way to
-   efficiently protect script trees under a hashed value.
+   efficiently hide script trees under a hashed value.
 2. [SHRINCS](https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md)
    signature verification: a compact hash-based signature
    scheme that is quantum-resistant.
+   - The specific opcode format and execution semantics are TBD.
 
 There will be no other major changes included in the proposal.
 

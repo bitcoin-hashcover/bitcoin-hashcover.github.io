@@ -2,15 +2,6 @@
 
 https://hashcover.org
 
-A single-page site. The page is generated; nothing in `_site/` is committed.
-
-| File | What it holds |
-|---|---|
-| `content.md` | All page text: tagline, body, sections, signers. |
-| `template.html` | Head metadata, theme script, styles, logo, footer. |
-| `static/` | Files copied to the site root as-is (`CNAME`, icons, `og.png`). |
-| `build.py` | Turns the three above into `_site/`. Python 3 standard library only. |
-
 ## Local use
 
     make build            # write _site/
@@ -39,11 +30,3 @@ the URL to force a theme.
 `.github/workflows/pages.yml` runs `python3 build.py` on every push to
 `master` and publishes `_site/` to GitHub Pages. In the repository's
 Settings -> Pages, Source must be set to "GitHub Actions".
-
-## Metadata assets
-
-- `static/og.png`: 1200x630 link-preview card referenced by the Open Graph and
-  Twitter tags. It has the tagline baked in; regenerate it if the name, tagline
-  or logo changes.
-- `static/favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`: bitmap
-  fallbacks for the inline SVG favicon in `template.html`.
