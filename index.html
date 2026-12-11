@@ -146,7 +146,9 @@
             <h3>P-521 ECC</h3>
 
             <p>
-            The inclusion of P-521 ECC is at this time unnecessary, and can be done separately.
+            The inclusion of P-521 ECC seems unnecessary at this time, and can be done separately if needed. 
+            It may also not be the right ECC primitive to "upgrade" to. Thought should be 
+            put into potentially generalizing the Koblitz curve that we have now to a larger field size.
             </p>
 
             <h3>Preformatted leaf structure</h3>
@@ -288,7 +290,7 @@ section h2 {
 section h2::before {
     content: "";
     position: absolute;
-    left: -25px;
+    left: -20px;
     top: 0.5em;
     width: 8px;
     height: 8px;
@@ -371,7 +373,7 @@ ul.signatories {
     }
 
     section h2::before {
-        left: -17px;
+        left: -14px;
     }
 }
 
@@ -390,7 +392,7 @@ div.topline {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 3.75em;
+    margin-bottom: 3em;
 }
 
 /* A 10px half-filled square; the padding only enlarges the click target. */
