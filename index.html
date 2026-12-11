@@ -99,19 +99,74 @@
         We also make retaining the existing security guarantees and functionality of Bitcoin a chief design goal.
         </p>
 
-        <section id="first">
-            <h2>TODO first section</h2>
+        <section id="details">
+            <h2>Details</h2>
 
             <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+            Hashcover is a simple proposal that implements two changes in Bitcoin:
             </p>
 
+            <ol>
+                <li>Pay-to-merkle-root (<code>P2MR</code>): a way to efficiently protect script trees under a hashed value.</li>
+                <li><a href="https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md">SHRINCS</a> signature verification: a compact hash-based signature scheme that is quantum-resistant</li>
+            </ol>
+
             <p>
-            Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
+            There will be no other major changes included in the proposal.
             </p>
+
         </section>
 
-        <section id="second">
+        <section id="whats-wrong">
+            <h2>What's wrong with the other proposal?</h2>
+
+            <p>
+            The authors believe that the "original" proposal to introduce SHRINCS spending
+            suffers from a few shortcomings.
+            </p>
+
+            <h3>The tripwire</h3>
+
+            <p>
+            The "tripwire" is a complex, novel design with unclear motivations.
+            </p>
+
+            <ul>
+                <li>It disregards continued, significant usefulness of secp256k1,
+                    even after what could be considered a "break."
+                </li>
+                <li>It is itself a possible lever for attackers.
+                </li>
+                <li>Its purpose is unclear; some authors indicate that it is actually just
+                    a motivational tool used to try to get wallet authors to build in SPHINCS
+                    spend paths, rather than actually be used.
+                </li>
+            </ul>
+
+            <h3>P-521 ECC</h3>
+
+            <p>
+            The inclusion of P-521 ECC is at this time unnecessary, and can be done separately.
+            </p>
+
+            <h3>Preformatted leaf structure</h3>
+
+            <p>
+            The preformatted leaf structure is complicated and not clearly motivated.
+            </p>
+
+            <h3>A simpler path</h3>
+
+            <p>
+            We believe that simply giving users a new SHRINCS verification opcode in
+            the familiar Bitcoin script context has a number of benefits: it simplifies this change,
+            wallet implementors retain optionality, and any number of existing scripting capabilities
+            can make use of P2MR.
+            </p>
+
+        </section>
+
+        <section id="implementation">
             <h2>Implementation philosophy</h2>
 
             <p>
@@ -121,7 +176,7 @@
             </p>
         </section>
 
-        <section id="third">
+        <section id="get-involved">
             <h2>Get involved</h2>
 
             <p>
@@ -244,6 +299,20 @@ section h2::before {
 
 section h2 + p {
     margin-top: 0.6em;
+}
+
+/* Subsections: an italic heading at body size, no mark. */
+section h3 {
+    color: var(--head);
+    font-size: 100%;
+    font-style: italic;
+    font-weight: normal;
+    line-height: inherit;
+    margin: 2em 0 0;
+}
+
+section h3 + p {
+    margin-top: 0.3em;
 }
 
 /* Title block: the subtitle sits tight under the title, and the block is set
