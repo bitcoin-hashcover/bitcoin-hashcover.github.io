@@ -79,13 +79,24 @@
         </header>
 
         <p>
-        While a catastrophic ECC break seems unlikely, an important step for Bitcoin will be generalizing
-        its secuity guarantees beyond the lifetime of a single crypto system.
+        While a catastrophic ECC break seems unlikely, an important step for Bitcoin is generalizing
+        its secuity beyond the lifetime of a single crypto system.
         </p>
 
         <p>
-        Hashcover is a proposal that seeks to do this in the least invasive way, while taking 
-        into account all possible cryptographic threats.
+        Hashcover is a proposal that seeks to do this in the least invasive way, while safeguarding 
+        against the major known, hypothesized cryptographic threats.
+        </p>
+
+        <p> It is a strict subset of <a
+            href="https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade">an
+            earlier proposal</a> by other Bitcoin developers.  It is our view
+        that Bitcoin would be better served by a smaller, more narrowly scoped
+        proposal that gives users more flexibility in how they migrate their
+        coins to new crypto systems.  </p>
+
+        <p>
+        We also make retaining the existing security guarantees and functionality of Bitcoin a chief design goal.
         </p>
 
         <section id="first">
@@ -101,18 +112,22 @@
         </section>
 
         <section id="second">
-            <h2>TODO second section</h2>
+            <h2>Implementation philosophy</h2>
 
             <p>
-            Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium.
+            We have forked the Core repository, and will keep the repo consistent with the 
+            <a href="https://github.com/bitcoin/bitcoin"><code>bitcoin/bitcoin</code></a> upstream. 
+            We're interested in a minimal, rebaseable code fork.
             </p>
         </section>
 
         <section id="third">
-            <h2>TODO third section</h2>
+            <h2>Get involved</h2>
 
             <p>
-            Totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.
+            If you are an engineer with strong PoW on (or near) a Bitcoin implementation, 
+            we'd love your help editing BIPs, testing implementations, and building
+            infrastructure.  Get in touch.
             </p>
         </section>
 
@@ -153,8 +168,8 @@
     --bg: #000;
     --fg: #fff;
     --dim: #8a8a8a;
-    --text: #d0d0d0;
-    --head: #aaa;
+    --text: #dcdcdc;
+    --head: #f0f0f0;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -163,8 +178,8 @@
         --bg: #000;
         --fg: #fff;
         --dim: #8a8a8a;
-        --text: #d0d0d0;
-        --head: #aaa;
+        --text: #dcdcdc;
+        --head: #f0f0f0;
     }
 }
 
