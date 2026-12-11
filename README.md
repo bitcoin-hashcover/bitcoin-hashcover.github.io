@@ -30,9 +30,3 @@ the URL to force a theme.
 `.github/workflows/pages.yml` runs `python3 build.py` on every push to
 `master` and publishes `_site/` to GitHub Pages. In the repository's
 Settings -> Pages, Source must be set to "GitHub Actions".
-
-## Fonts
-
-Body text is Roboto (medium, with bold for headings; Latin subset),
-served from `static/fonts/` under the SIL Open Font License. The `@font-face`
-rules are in `template.html`.
