@@ -25,27 +25,53 @@
 
         <script>
         // Theme follows the reader's local clock: light during the day, dark at
-        // night. Append ?theme=light or ?theme=dark to force one for previewing.
+        // night. The toggle on the page overrides the clock for the rest of the
+        // visit. Append ?theme=light or ?theme=dark to force one for previewing.
         (function() {
             var DAY_START = 7;   // 07:00 local
             var DAY_END = 19;    // 19:00 local
+            var KEY = 'hashcover-theme';
+            var root = document.documentElement;
             var forced = new URLSearchParams(location.search).get('theme');
+
+            function valid(theme) {
+                return theme === 'light' || theme === 'dark';
+            }
+
+            function chosen() {
+                try { return sessionStorage.getItem(KEY); } catch (e) { return null; }
+            }
 
             function apply() {
                 var hour = new Date().getHours();
                 var theme = hour >= DAY_START && hour < DAY_END ? 'light' : 'dark';
-                if (forced === 'light' || forced === 'dark') theme = forced;
-                document.documentElement.dataset.theme = theme;
+                if (valid(chosen())) theme = chosen();
+                if (valid(forced)) theme = forced;
+                root.dataset.theme = theme;
             }
 
             apply();
             setInterval(apply, 60 * 1000);
+
+            document.addEventListener('DOMContentLoaded', function() {
+                var toggle = document.getElementById('themeToggle');
+                toggle.hidden = false;
+                toggle.addEventListener('click', function() {
+                    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+                    forced = next;
+                    try { sessionStorage.setItem(KEY, next); } catch (e) {}
+                    apply();
+                });
+            });
         })();
         </script>
     </head>
 
     <body>
-        <div class="mark"></div>
+        <div class="topline">
+            <div class="mark"></div>
+            <button id="themeToggle" class="theme-toggle" type="button" hidden aria-label="Switch between day and night theme" title="Switch day / night"></button>
+        </div>
 
         <header class="masthead">
             <h1>Hashcover</h1>
@@ -53,7 +79,13 @@
         </header>
 
         <p>
-        TODO opening paragraph. Inline code looks like <span class="code">OP_EXAMPLE</span>, and links look like <a href="https://github.com/bitcoin-hashcover">this one</a>.
+        While a catastrophic ECC break seems unlikely, an important step for Bitcoin will be generalizing
+        its secuity guarantees beyond the lifetime of a single crypto system.
+        </p>
+
+        <p>
+        Hashcover is a proposal that seeks to do this in the least invasive way, while taking 
+        into account all possible cryptographic threats.
         </p>
 
         <section id="first">
@@ -112,6 +144,7 @@
     --bg: #fff;
     --fg: #000;
     --dim: #767676;
+    --text: #000;
     --head: #444;
 }
 
@@ -120,7 +153,8 @@
     --bg: #000;
     --fg: #fff;
     --dim: #8a8a8a;
-    --head: #bbb;
+    --text: #d0d0d0;
+    --head: #aaa;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -129,7 +163,8 @@
         --bg: #000;
         --fg: #fff;
         --dim: #8a8a8a;
-        --head: #bbb;
+        --text: #d0d0d0;
+        --head: #aaa;
     }
 }
 
@@ -139,7 +174,7 @@ body {
     line-height: 150%;
     margin: 3em;
     background-color: var(--bg);
-    color: var(--fg);
+    color: var(--text);
     width: 600px;
     padding-top: 40px;
 }
@@ -203,6 +238,7 @@ header.masthead {
 }
 
 header.masthead h1 {
+    color: var(--fg);
     font-size: 100%;
     line-height: inherit;
     margin: 0;
@@ -216,7 +252,7 @@ p.subtitle {
 a {
     text-decoration: underline;
     text-decoration-style: dotted;
-    color: var(--fg);
+    color: inherit;
 }
 
 a:hover {
@@ -265,8 +301,43 @@ p {
 
 /* Dither mark: three 8px squares stepping solid, 50%, 25%. The mask is an
    inline SVG so the mark takes the theme's foreground colour. */
-div.mark {
+/* Top line: the opening mark on the left, the theme toggle on the right. */
+div.topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     margin-bottom: 3em;
+}
+
+/* A 10px half-filled square; the padding only enlarges the click target. */
+button.theme-toggle {
+    padding: 8px;
+    margin: -8px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    color: var(--dim);
+}
+
+button.theme-toggle::before {
+    content: "";
+    display: block;
+    box-sizing: border-box;
+    width: 10px;
+    height: 10px;
+    border: 1px solid currentColor;
+    background: linear-gradient(to right, currentColor 50%, transparent 50%);
+}
+
+button.theme-toggle:hover {
+    color: var(--fg);
+}
+
+button.theme-toggle:focus-visible {
+    outline: 1px dotted var(--fg);
+}
+
+div.mark {
     width: 24px;
     height: 8px;
     background-color: var(--fg);

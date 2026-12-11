@@ -18,7 +18,8 @@ script) lives in `index.html`; there is no build step.
 - Theme: a small script in `<head>` picks light or dark from the reader's local
   clock (light from 07:00 to 19:00, rechecked every minute; change `DAY_START`
   and `DAY_END` to move the boundaries). With JavaScript off, the system
-  colour-scheme preference is used instead. Append `?theme=light` or
+  colour-scheme preference is used instead. The small half-filled square at the top right
+  switches theme by hand for the rest of the visit. Append `?theme=light` or
   `?theme=dark` to the URL to force one while previewing.
 - Ornament: `div.mark` is the small dither mark that opens the page, and
   `div.mark.end` the mirrored one that closes it.
