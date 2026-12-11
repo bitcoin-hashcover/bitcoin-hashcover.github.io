@@ -19,10 +19,29 @@
         <!-- Standard Meta Tags -->
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="color-scheme" content="light dark">
         <meta name="description" content="TODO one or two sentence description.">
         <meta name="keywords" content="Bitcoin, hash-based signatures, TODO">
         <meta name="author" content="TODO">
+
+        <script>
+        // Theme follows the reader's local clock: light during the day, dark at
+        // night. Append ?theme=light or ?theme=dark to force one for previewing.
+        (function() {
+            var DAY_START = 7;   // 07:00 local
+            var DAY_END = 19;    // 19:00 local
+            var forced = new URLSearchParams(location.search).get('theme');
+
+            function apply() {
+                var hour = new Date().getHours();
+                var theme = hour >= DAY_START && hour < DAY_END ? 'light' : 'dark';
+                if (forced === 'light' || forced === 'dark') theme = forced;
+                document.documentElement.dataset.theme = theme;
+            }
+
+            apply();
+            setInterval(apply, 60 * 1000);
+        })();
+        </script>
     </head>
 
     <body>
@@ -77,14 +96,25 @@
         <!-- orn:foot -->
 
 <style>
+/* The script in <head> sets data-theme from the local time of day. Without
+   JavaScript the page falls back to the system colour-scheme preference. */
 :root {
+    color-scheme: light;
     --bg: #fff;
     --fg: #000;
     --dim: #767676;
 }
 
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #000;
+    --fg: #fff;
+    --dim: #8a8a8a;
+}
+
 @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme]) {
+        color-scheme: dark;
         --bg: #000;
         --fg: #fff;
         --dim: #8a8a8a;
