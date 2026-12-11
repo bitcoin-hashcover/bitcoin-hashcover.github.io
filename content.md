@@ -100,10 +100,10 @@ Arks, security vaults, inheritance, and so on. ECDSA also has much weaker securi
 proofs than Schnorr.
 
 Staying on taproot while others move to the new output type splits the anonymity set in
-two, worsening privacy for everybody. It almost means being more exposed to
+two, worsening privacy for everybody. It also means being more exposed to
 steady-state ECC weaknesses, since the top-level key is not covered by a hash.
 
-Bitcoin development discussion also has also historically favored only adding new
+Bitcoin development discussion has also historically favored only adding new
 script capabilities to the latest output types. It is possible that segwit v0 and v1
 will be considered "legacy" after a proposal like this merges, which would force users
 onto highly constrained usage semantics if they want to benefit from future
