@@ -124,17 +124,19 @@ if -- the proposal is adopted more broadly.
 
 ## Links
 
-- [hashcover.space](https://hashcover.space): block explorer for SHRINCSnet, the
-  Hashcover signet
 - [`bitcoin-hashcover/bitcoin`](https://github.com/bitcoin-hashcover/bitcoin/tree/p2mr-checkshrincs):
   the implementation, a branch of Bitcoin Core
 - [`bitcoin-hashcover/bips`](https://github.com/bitcoin/bips/compare/master...bitcoin-hashcover:bips:p2mr-checkshrincs):
   draft BIPs
 - [`rbitcoin`](https://github.com/rbitcoin-org/rbitcoin): a second implementation
+- [`libbitcoin-system#2242`](https://github.com/libbitcoin/libbitcoin-system/pull/2242):
+  Hashcover support in Libbitcoin
 - [SHRINCS](https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md): the
   signature scheme specification
 - [Original proposal](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade):
   the Delving Bitcoin thread this work responds to
+- [hashcover.space](https://hashcover.space): block explorer for SHRINCSnet, the
+  Hashcover signet
 - [GitHub](https://github.com/bitcoin-hashcover): everything else
 
 ## Get involved
