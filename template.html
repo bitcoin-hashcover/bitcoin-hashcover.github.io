@@ -87,7 +87,8 @@
         <div class="topline">
             <div class="mark"></div>
             <div class="topright">
-                <nav class="repos" aria-label="Source repositories">
+                <nav class="repos" aria-label="Project links">
+                    <a class="explorer" href="https://hashcover.space">explorer</a>
                     <a href="https://github.com/bitcoin-hashcover">github</a>
                     <a href="https://github.com/bitcoin-hashcover/bitcoin/tree/p2mr-checkshrincs">bitcoin</a>
                     <a href="https://github.com/bitcoin/bips/compare/master...bitcoin-hashcover:bips:p2mr-checkshrincs">bips</a>
@@ -349,8 +350,8 @@ p {
 
 /* Dither mark: three 8px squares stepping solid, 50%, 25%. The mask is an
    inline SVG so the mark takes the theme's foreground colour. */
-/* Top line: the opening mark on the left; repo links and the theme toggle
-   on the right. */
+/* Top line: the opening mark on the left; the explorer link, repo links and
+   the theme toggle on the right. */
 div.topline {
     display: flex;
     align-items: center;
@@ -364,7 +365,8 @@ div.topright {
     gap: 22px;
 }
 
-/* Small links to the GitHub org and its repos, beside the theme toggle. */
+/* Small links to the block explorer, the GitHub org and its repos, beside
+   the theme toggle. */
 nav.repos {
     display: flex;
     gap: 16px;
@@ -378,6 +380,14 @@ nav.repos a {
     text-decoration: none;
 }
 
+/* The explorer is the one live service: full-strength text, set off from the
+   repo links by a dotted rule. */
+nav.repos a.explorer {
+    color: var(--fg);
+    padding-right: 16px;
+    border-right: 1px dotted var(--dim);
+}
+
 /* Hover underlines the link instead of inverting it like body links. */
 nav.repos a:hover {
     background-color: transparent;
@@ -385,6 +395,22 @@ nav.repos a:hover {
     text-decoration: underline;
     text-decoration-style: dotted;
     text-underline-offset: 0.35em;
+}
+
+/* Four links, the mark and the toggle must fit a 320px screen. Placed after
+   the rules it overrides. */
+@media (max-width: 600px) {
+    div.topright {
+        gap: 14px;
+    }
+
+    nav.repos {
+        gap: 10px;
+    }
+
+    nav.repos a.explorer {
+        padding-right: 10px;
+    }
 }
 
 /* A 10px half-filled square; the padding only enlarges the click target. */

@@ -122,6 +122,21 @@ We will prepare an implementation of the proposal based upon the Bitcoin Core
 repository. We're interested in remaining a minimal, rebaseable code diff until -- and
 if -- the proposal is adopted more broadly.
 
+## Links
+
+- [hashcover.space](https://hashcover.space): block explorer for SHRINCSnet, the
+  Hashcover signet
+- [`bitcoin-hashcover/bitcoin`](https://github.com/bitcoin-hashcover/bitcoin/tree/p2mr-checkshrincs):
+  the implementation, a branch of Bitcoin Core
+- [`bitcoin-hashcover/bips`](https://github.com/bitcoin/bips/compare/master...bitcoin-hashcover:bips:p2mr-checkshrincs):
+  draft BIPs
+- [`rbitcoin`](https://github.com/rbitcoin-org/rbitcoin): a second implementation
+- [SHRINCS](https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md): the
+  signature scheme specification
+- [Original proposal](https://delvingbitcoin.org/t/design-for-a-bitcoin-cryptography-upgrade):
+  the Delving Bitcoin thread this work responds to
+- [GitHub](https://github.com/bitcoin-hashcover): everything else
+
 ## Get involved
 
 If you are an engineer with strong PoW on (or near) a Bitcoin implementation,
